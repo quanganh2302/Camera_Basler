@@ -1,0 +1,45 @@
+﻿<Application x:Class="Dynamic_Control_Camera_Basler.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Dynamic_Control_Camera_Basler"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             StartupUri="Views/MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:BundledTheme BaseTheme="Light"
+                                             PrimaryColor="DeepPurple"
+                                             SecondaryColor="Lime" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign2.Defaults.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- Border of main parts-->
+            <Style x:Key="BorderCard"
+                   TargetType="Border">
+                <Setter Property="BorderBrush"
+                        Value="Gray" />
+                <Setter Property="BorderThickness"
+                        Value="2" />
+            </Style>
+            <!-- Border of sections in a main part -->
+            <Style x:Key="BorderSection"
+                   TargetType="Border">
+                <Setter Property="BorderBrush"
+                        Value="LightGray" />
+                <Setter Property="BorderThickness"
+                        Value="1" />
+            </Style>
+            <Style TargetType="TextBlock">
+                <Setter Property="FontSize"
+                        Value="14" />
+            </Style>
+            <!-- Button Navbar -->
+            <Style x:Key="ButtonNav"
+                   TargetType="Button">
+                <Setter Property="Foreground"
+                        Value="#673AB7" />
+                <Setter Property="IsEnabled"
+                        Value="False" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

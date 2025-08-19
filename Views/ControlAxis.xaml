@@ -1,0 +1,202 @@
+﻿<UserControl x:Class="Dynamic_Control_Camera_Basler.Views.ControlAxis"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             x:Name="root"
+             Width="240"
+             Height="240">
+
+    <UserControl.Resources>
+        <!-- Reusable wedge template -->
+        <ControlTemplate x:Key="SliceButtonTemplate"
+                         TargetType="Button">
+            <Grid>
+                <Path x:Name="Slice"
+                      Stroke="Black"
+                      Fill="LightGray">
+                    <Path.Data>
+                        <PathGeometry>
+                            <PathFigure IsClosed="True"
+                                        StartPoint="10 10">
+                                <ArcSegment Point="90 90"
+                                            Size="85 85"
+                                            SweepDirection="Clockwise" />
+                                <LineSegment Point="60 90" />
+                                <ArcSegment Point="10 40"
+                                            Size="55 55"
+                                            SweepDirection="Counterclockwise" />
+                                <LineSegment Point="10 10" />
+                            </PathFigure>
+                        </PathGeometry>
+                    </Path.Data>
+                </Path>
+
+                <!-- small triangle -->
+                <Path x:Name="Icon"
+                      Stroke="Transparent"
+                      Fill="Black">
+                    <Path.Data>
+                        <PathGeometry>
+                            <PathFigure IsClosed="True"
+                                        StartPoint="43,43">
+                                <LineSegment Point="57,57" />
+                                <LineSegment Point="60,40" />
+                            </PathFigure>
+                        </PathGeometry>
+                    </Path.Data>
+                </Path>
+            </Grid>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver"
+                         Value="True">
+                </Trigger>
+                <Trigger Property="IsPressed"
+                         Value="True">
+                    <Setter TargetName="Slice"
+                            Property="Stroke"
+                            Value="#673AB7" />
+                    <Setter TargetName="Slice"
+                            Property="Fill"
+                            Value="#673AB7" />
+                    <Setter TargetName="Icon"
+                            Property="Fill"
+                            Value="White" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <ControlTemplate x:Key="CenterButtonTemplate"
+                         TargetType="Button">
+            <Grid>
+                <Ellipse x:Name="Circle"
+                         Stroke="Black"
+                         Fill="LightGray" />
+                <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center" />
+            </Grid>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver"
+                         Value="True">
+                    <Setter TargetName="Circle"
+                            Property="Fill"
+                            Value="LightGray" />
+                </Trigger>
+                <Trigger Property="IsPressed"
+                         Value="True">
+                    <Setter TargetName="Circle"
+                            Property="Fill"
+                            Value="#673AB7" />
+                    <Setter TargetName="Circle"
+                            Property="Stroke"
+                            Value="#673AB7" />
+                    <Setter Property="Foreground"
+                            Value="White" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="CenterButtonStyle"
+               TargetType="Button">
+            <Setter Property="Template"
+                    Value="{StaticResource CenterButtonTemplate}" />
+            <Setter Property="Background"
+                    Value="Transparent" />
+            <Setter Property="BorderThickness"
+                    Value="0" />
+            <Setter Property="FocusVisualStyle"
+                    Value="{x:Null}" />
+        </Style>
+
+        <Style x:Key="SliceStyle"
+               TargetType="Button">
+            <Setter Property="Template"
+                    Value="{StaticResource SliceButtonTemplate}" />
+            <Setter Property="Background"
+                    Value="Transparent" />
+            <Setter Property="BorderThickness"
+                    Value="0" />
+            <Setter Property="FocusVisualStyle"
+                    Value="{x:Null}" />
+        </Style>
+    </UserControl.Resources>
+
+    <Viewbox Stretch="Uniform">
+        <Grid Height="194"
+              Width="200">
+            <!-- 2x2 ring rotated 45° -->
+            <Grid RenderTransformOrigin="0.5,0.5">
+                <Grid.RenderTransform>
+                    <RotateTransform Angle="45" />
+                </Grid.RenderTransform>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+
+                <!-- Left/Up/Right/Down -->
+                <Button Style="{StaticResource SliceStyle}"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        RenderTransformOrigin="0.5,0.5"
+                        Cursor="Hand"
+                        x:Name="BtnUp">
+                    <Button.RenderTransform>
+                        <RotateTransform Angle="270" />
+                    </Button.RenderTransform>
+                </Button>
+
+                <Button Style="{StaticResource SliceStyle}"
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        RenderTransformOrigin="0.5,0.5"
+                        Cursor="Hand"
+                        x:Name="BtnRight">
+                    <Button.RenderTransform>
+                        <RotateTransform Angle="0" />
+                    </Button.RenderTransform>
+                </Button>
+
+                <Button Style="{StaticResource SliceStyle}"
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Cursor="Hand"
+                        RenderTransformOrigin="0.5,0.5"
+                        x:Name="BtnLeft">
+                    <Button.RenderTransform>
+                        <RotateTransform Angle="180" />
+                    </Button.RenderTransform>
+                </Button>
+
+                <Button Style="{StaticResource SliceStyle}"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Cursor="Hand"
+                        RenderTransformOrigin="0.5,0.5"
+                        x:Name="BtnDown">
+                    <Button.RenderTransform>
+                        <RotateTransform Angle="90" />
+                    </Button.RenderTransform>
+                </Button>
+            </Grid>
+
+            <!-- Center button (5th click) with visible text -->
+            <Button Style="{StaticResource CenterButtonStyle}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    x:Name="BtnCenter"
+                    Cursor="Hand"
+                    Padding="10"
+                    FocusVisualStyle="{x:Null}"
+                    Height="68"
+                    Width="68">
+                <iconPacks:Material Kind="Home"
+                                    Width="36"
+                                    Height="36" />
+            </Button>
+        </Grid>
+    </Viewbox>
+</UserControl>

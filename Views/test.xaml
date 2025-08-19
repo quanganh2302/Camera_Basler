@@ -1,0 +1,150 @@
+﻿<Window x:Class="Dynamic_Control_Camera_Basler.Views.test"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="test"
+        Width="480"
+        Height="480">
+    <Window.Resources>
+
+        <!-- Ring slice template -->
+        <ControlTemplate x:Key="SliceButtonTemplate"
+                         TargetType="Button">
+            <Grid>
+                <!-- Wedge -->
+                <Path x:Name="Slice"
+                      Stroke="Black"
+                      Fill="Gray"
+                      Width="100"
+                      Height="100">
+                    <Path.Data>
+                        <PathGeometry>
+                            <PathFigure IsClosed="True"
+                                        StartPoint="10 10">
+                                <ArcSegment Point="90 90"
+                                            Size="85 85"
+                                            IsLargeArc="false"
+                                            SweepDirection="Clockwise" />
+                                <LineSegment Point="60 90" />
+                                <ArcSegment Point="10 40"
+                                            Size="55 55"
+                                            IsLargeArc="false"
+                                            SweepDirection="Counterclockwise" />
+                                <LineSegment Point="10 10" />
+                            </PathFigure>
+                        </PathGeometry>
+                    </Path.Data>
+                </Path>
+
+                <!-- Small triangle icon -->
+                <Path x:Name="Icon"
+                      Stroke="Transparent"
+                      Fill="Black"
+                      Width="100"
+                      Height="100">
+                    <Path.Data>
+                        <PathGeometry>
+                            <PathFigure IsClosed="True"
+                                        StartPoint="43,43">
+                                <LineSegment Point="57,57" />
+                                <LineSegment Point="60,40" />
+                            </PathFigure>
+                        </PathGeometry>
+                    </Path.Data>
+                </Path>
+            </Grid>
+
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver"
+                         Value="True">
+                    <Setter TargetName="Slice"
+                            Property="Fill"
+                            Value="LightGray" />
+                    <Setter TargetName="Icon"
+                            Property="Fill"
+                            Value="DimGray" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <!-- Remove default focus rectangle -->
+        <Style x:Key="NoFocusStyle"
+               TargetType="Button">
+            <Setter Property="FocusVisualStyle"
+                    Value="{x:Null}" />
+            <Setter Property="Template"
+                    Value="{StaticResource SliceButtonTemplate}" />
+            <Setter Property="Background"
+                    Value="Transparent" />
+            <Setter Property="BorderThickness"
+                    Value="0" />
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Viewbox>
+            <Grid>
+                <!-- rotate the whole ring 45° like the sample -->
+                <Grid RenderTransformOrigin="0.5,0.5">
+                    <Grid.RenderTransform>
+                        <RotateTransform Angle="45" />
+                    </Grid.RenderTransform>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+
+                    <!-- top-left -->
+                    <Button Style="{StaticResource NoFocusStyle}"
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Button.RenderTransform>
+                            <RotateTransform Angle="270" />
+                        </Button.RenderTransform>
+                    </Button>
+
+                    <!-- top-right  (remove skew/translate!) -->
+                    <Button Style="{StaticResource NoFocusStyle}"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Button.RenderTransform>
+                            <RotateTransform Angle="0" />
+                        </Button.RenderTransform>
+                    </Button>
+
+                    <!-- bottom-left -->
+                    <Button Style="{StaticResource NoFocusStyle}"
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Button.RenderTransform>
+                            <RotateTransform Angle="180" />
+                        </Button.RenderTransform>
+                    </Button>
+
+                    <!-- bottom-right -->
+                    <Button Style="{StaticResource NoFocusStyle}"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Button.RenderTransform>
+                            <RotateTransform Angle="90" />
+                        </Button.RenderTransform>
+                    </Button>
+                </Grid>
+
+                <!-- center content; ignore clicks so buttons still get them -->
+                <TextBlock Text="Content"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           IsHitTestVisible="False" />
+            </Grid>
+        </Viewbox>
+    </Grid>
+</Window>
